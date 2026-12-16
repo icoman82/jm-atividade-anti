@@ -1,0 +1,463 @@
+/* ==========================================================================
+   JM Atividade Física — Sistema de Identidades Visuais
+   A: Anatomia (Branco Galeria + Preto Nítido + Vermelho Clínico #D63B2C)
+   B: Ginásio (Until Labs Obsidiana #0A0B0A + Esmeralda Clínica #2AC780)
+   C: Mármore (Travertino #F4F0E8 + Serifa Editorial + Petróleo #18454C)
+   ========================================================================== */
+
+:root,
+[data-theme="a"] {
+  color-scheme: light;
+  --jm-theme-id: "a";
+  --jm-theme-name: "A Anatomia";
+
+  /* Superfícies & Divisórias (Branco Galeria Fiel ao Rascunho) */
+  --jm-bg: #FFFFFF;
+  --jm-surface: #FFFFFF;
+  --jm-surface-alt: #F6F5F2;
+  --jm-surface-elevated: #FBFBF9;
+  --jm-header-bg: rgba(255, 255, 255, 0.88);
+  --jm-border: rgba(14, 14, 14, 0.1);
+  --jm-border-strong: #111111;
+
+  /* Tipografia & Tinta */
+  --jm-ink: #0E0E0E;
+  --jm-ink-muted: #5A5A5E;
+  --jm-ink-soft: #7A7A80;
+  --jm-on-accent: #FFFFFF;
+
+  /* Acentos & Botões Arquitetônicos */
+  --jm-btn-solid-bg: #0E0E0E;
+  --jm-btn-solid-hover: #262628;
+  --jm-btn-solid-ink: #FFFFFF;
+
+  --jm-accent: #0E0E0E;
+  --jm-accent-hover: #2B2B2D;
+  --jm-accent-soft: #F3F3F1;
+  --jm-cta: #D63B2C;
+  --jm-cta-hover: #B82E21;
+  --jm-cta-soft: #FDECE9;
+  --jm-cta-ink: #FFFFFF;
+
+  /* Lente Circular Escura do Discóbolo sobre fundo branco */
+  --jm-xray-bg: #0B0D0C;
+  --jm-xray-ring: #D63B2C;
+  --jm-xray-outer-ring: #111111;
+  --jm-xray-glow: rgba(11, 13, 12, 0.24);
+  --jm-xray-filter: saturate(1.14) contrast(1.06) brightness(1.04);
+
+  /* Brasão / Placa Secundária */
+  --jm-plaque-bg: #0E0E0E;
+  --jm-plaque-border: rgba(255, 255, 255, 0.14);
+  --jm-plaque-ink: #FFFFFF;
+  --jm-plaque-muted: #A1A1A6;
+
+  /* Estados de Agenda & Semáforo */
+  --jm-free-bg: #EAF4EE;
+  --jm-free-ink: #164C2E;
+  --jm-free-border: #A8D0B9;
+
+  --jm-mine-bg: #0E0E0E;
+  --jm-mine-ink: #FFFFFF;
+  --jm-mine-border: #0E0E0E;
+
+  --jm-busy-bg: #F3F2EE;
+  --jm-busy-ink: #727278;
+  --jm-busy-border: rgba(14, 14, 14, 0.1);
+
+  --jm-warn-bg: #FBF0DF;
+  --jm-warn-ink: #8C4E0B;
+  --jm-warn-border: #E5C594;
+
+  --jm-alert-bg: #FCE8E4;
+  --jm-alert-ink: #992C19;
+  --jm-alert-border: #EAB6AC;
+
+  /* WhatsApp */
+  --jm-wa-bg: #165B3D;
+  --jm-wa-hover: #10452E;
+  --jm-wa-ink: #FFFFFF;
+
+  /* Fontes (Grotesca Monumental estilo Suíço/Apple) */
+  --jm-font-display: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'SF Pro Display', Arial, sans-serif;
+  --jm-font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+  --jm-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --jm-display-weight: 800;
+  --jm-display-tracking: -0.045em;
+  --jm-radius: 4px;
+  --jm-radius-lg: 14px;
+  --jm-radius-btn: 4px;
+  --jm-shadow: 0 18px 44px rgba(14, 14, 14, 0.08);
+  --jm-grain-opacity: 0.012;
+}
+
+[data-theme="b"] {
+  color-scheme: dark;
+  --jm-theme-id: "b";
+  --jm-theme-name: "B Ginásio";
+
+  /* Superfícies & Divisórias (Until Labs Obsidiana) */
+  --jm-bg: #0A0B0A;
+  --jm-surface: #121412;
+  --jm-surface-alt: #161816;
+  --jm-surface-elevated: #141614;
+  --jm-header-bg: rgba(10, 11, 10, 0.84);
+  --jm-border: rgba(255, 255, 255, 0.1);
+  --jm-border-strong: rgba(255, 255, 255, 0.34);
+
+  /* Tipografia & Tinta */
+  --jm-ink: #F5F5F7;
+  --jm-ink-muted: #9A9FA6;
+  --jm-ink-soft: #787E85;
+  --jm-on-accent: #0A0B0A;
+
+  /* Acentos & Botões */
+  --jm-btn-solid-bg: #F5F5F7;
+  --jm-btn-solid-hover: #FFFFFF;
+  --jm-btn-solid-ink: #0A0B0A;
+
+  --jm-accent: #2AC780;
+  --jm-accent-hover: #3CD891;
+  --jm-accent-soft: rgba(42, 199, 128, 0.14);
+  --jm-cta: #2AC780;
+  --jm-cta-hover: #3CD891;
+  --jm-cta-soft: rgba(42, 199, 128, 0.14);
+  --jm-cta-ink: #0A0B0A;
+
+  /* Lente Circular Raio-X Clínica */
+  --jm-xray-bg: #050706;
+  --jm-xray-ring: #2AC780;
+  --jm-xray-outer-ring: rgba(245, 245, 247, 0.55);
+  --jm-xray-glow: rgba(42, 199, 128, 0.22);
+  --jm-xray-filter: hue-rotate(122deg) saturate(0.88) brightness(1.18) contrast(1.12);
+
+  --jm-plaque-bg: #121412;
+  --jm-plaque-border: rgba(255, 255, 255, 0.12);
+  --jm-plaque-ink: #F5F5F7;
+  --jm-plaque-muted: #9A9FA6;
+
+  /* Estados de Agenda & Semáforo */
+  --jm-free-bg: rgba(42, 199, 128, 0.12);
+  --jm-free-ink: #57E0A0;
+  --jm-free-border: rgba(42, 199, 128, 0.36);
+
+  --jm-mine-bg: #F5F5F7;
+  --jm-mine-ink: #0A0B0A;
+  --jm-mine-border: #F5F5F7;
+
+  --jm-busy-bg: rgba(255, 255, 255, 0.035);
+  --jm-busy-ink: #7F858C;
+  --jm-busy-border: rgba(255, 255, 255, 0.09);
+
+  --jm-warn-bg: rgba(237, 163, 21, 0.14);
+  --jm-warn-ink: #F6BE4F;
+  --jm-warn-border: rgba(237, 163, 21, 0.38);
+
+  --jm-alert-bg: rgba(235, 92, 74, 0.14);
+  --jm-alert-ink: #FF9486;
+  --jm-alert-border: rgba(235, 92, 74, 0.38);
+
+  --jm-wa-bg: #2AC780;
+  --jm-wa-hover: #3CD891;
+  --jm-wa-ink: #0A0B0A;
+
+  --jm-font-display: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'SF Pro Display', Arial, sans-serif;
+  --jm-font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+  --jm-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --jm-display-weight: 800;
+  --jm-display-tracking: -0.04em;
+  --jm-radius: 6px;
+  --jm-radius-lg: 16px;
+  --jm-radius-btn: 4px;
+  --jm-shadow: 0 22px 54px rgba(0, 0, 0, 0.58);
+  --grain-opacity: 0.018;
+  --jm-grain-opacity: 0.018;
+}
+
+[data-theme="c"] {
+  color-scheme: light;
+  --jm-theme-id: "c";
+  --jm-theme-name: "C Mármore";
+
+  /* Superfícies & Divisórias (Travertino & Linho Clássico) */
+  --jm-bg: #F4F0E8;
+  --jm-surface: #FBF9F4;
+  --jm-surface-alt: #EAE3D5;
+  --jm-surface-elevated: #FFFFFF;
+  --jm-header-bg: rgba(244, 240, 232, 0.86);
+  --jm-border: rgba(21, 46, 50, 0.11);
+  --jm-border-strong: rgba(21, 46, 50, 0.35);
+
+  /* Tipografia & Tinta */
+  --jm-ink: #152E32;
+  --jm-ink-muted: #4D6266;
+  --jm-ink-soft: #6C7E82;
+  --jm-on-accent: #FFFFFF;
+
+  /* Acentos & Botões */
+  --jm-btn-solid-bg: #18454C;
+  --jm-btn-solid-hover: #113339;
+  --jm-btn-solid-ink: #FFFFFF;
+
+  --jm-accent: #18454C;
+  --jm-accent-hover: #113339;
+  --jm-accent-soft: #E1ECEA;
+  --jm-cta: #B57242;
+  --jm-cta-hover: #9C5F33;
+  --jm-cta-soft: #F8EDE4;
+  --jm-cta-ink: #FFFFFF;
+
+  /* Lente Circular Raio-X Somática */
+  --jm-xray-bg: #102428;
+  --jm-xray-ring: #CE8550;
+  --jm-xray-outer-ring: #18454C;
+  --jm-xray-glow: rgba(16, 36, 40, 0.25);
+  --jm-xray-filter: hue-rotate(14deg) saturate(0.94) brightness(1.06) contrast(1.05);
+
+  --jm-plaque-bg: #102428;
+  --jm-plaque-border: rgba(255, 255, 255, 0.14);
+  --jm-plaque-ink: #F2F5F4;
+  --jm-plaque-muted: #A6BFC3;
+
+  /* Estados de Agenda & Semáforo */
+  --jm-free-bg: #E1EFEA;
+  --jm-free-ink: #144A3F;
+  --jm-free-border: #A4CCBF;
+
+  --jm-mine-bg: #18454C;
+  --jm-mine-ink: #FFFFFF;
+  --jm-mine-border: #18454C;
+
+  --jm-busy-bg: #EAE4D8;
+  --jm-busy-ink: #5B7176;
+  --jm-busy-border: rgba(21, 46, 50, 0.12);
+
+  --jm-warn-bg: #FBF0E0;
+  --jm-warn-ink: #8C5117;
+  --jm-warn-border: #E2BE92;
+
+  --jm-alert-bg: #FBE6E2;
+  --jm-alert-ink: #993122;
+  --jm-alert-border: #E5B2A8;
+
+  --jm-wa-bg: #18454C;
+  --jm-wa-hover: #113339;
+  --jm-wa-ink: #FFFFFF;
+
+  --jm-font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --jm-font-body: -apple-system, BlinkMacSystemFont, 'Avenir Next', 'Segoe UI', Arial, sans-serif;
+  --jm-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --jm-display-weight: 600;
+  --jm-display-tracking: -0.025em;
+  --jm-radius: 8px;
+  --jm-radius-lg: 18px;
+  --jm-radius-btn: 6px;
+  --jm-shadow: 0 18px 42px rgba(21, 46, 50, 0.08);
+  --jm-grain-opacity: 0.018;
+}
+
+/* ==========================================================================
+   Variações Dark / Light por Identidade Visual
+   ========================================================================== */
+
+[data-theme="a"][data-mode="dark"] {
+  color-scheme: dark;
+
+  --jm-bg: #0B0B0D;
+  --jm-surface: #141417;
+  --jm-surface-alt: #19191D;
+  --jm-surface-elevated: #1C1C21;
+  --jm-header-bg: rgba(11, 11, 13, 0.86);
+  --jm-border: rgba(255, 255, 255, 0.11);
+  --jm-border-strong: rgba(255, 255, 255, 0.32);
+
+  --jm-ink: #F5F5F7;
+  --jm-ink-muted: #A1A1AA;
+  --jm-ink-soft: #7E7E87;
+  --jm-on-accent: #0B0B0D;
+
+  --jm-btn-solid-bg: #F5F5F7;
+  --jm-btn-solid-hover: #FFFFFF;
+  --jm-btn-solid-ink: #0B0B0D;
+
+  --jm-accent: #F5F5F7;
+  --jm-accent-hover: #FFFFFF;
+  --jm-accent-soft: rgba(255, 255, 255, 0.08);
+  --jm-cta: #EF4D3D;
+  --jm-cta-hover: #FF6252;
+  --jm-cta-soft: rgba(239, 77, 61, 0.16);
+  --jm-cta-ink: #FFFFFF;
+
+  --jm-xray-bg: #060608;
+  --jm-xray-ring: #EF4D3D;
+  --jm-xray-outer-ring: rgba(245, 245, 247, 0.62);
+  --jm-xray-glow: rgba(239, 77, 61, 0.24);
+  --jm-xray-filter: saturate(1.14) contrast(1.08) brightness(1.05);
+
+  --jm-plaque-bg: #151519;
+  --jm-plaque-border: rgba(255, 255, 255, 0.14);
+  --jm-plaque-ink: #F5F5F7;
+  --jm-plaque-muted: #A1A1AA;
+
+  --jm-free-bg: rgba(42, 199, 128, 0.13);
+  --jm-free-ink: #64E3A8;
+  --jm-free-border: rgba(42, 199, 128, 0.36);
+
+  --jm-mine-bg: #F5F5F7;
+  --jm-mine-ink: #0B0B0D;
+  --jm-mine-border: #F5F5F7;
+
+  --jm-busy-bg: rgba(255, 255, 255, 0.04);
+  --jm-busy-ink: #8A8A94;
+  --jm-busy-border: rgba(255, 255, 255, 0.1);
+
+  --jm-warn-bg: rgba(245, 174, 45, 0.14);
+  --jm-warn-ink: #F8C55E;
+  --jm-warn-border: rgba(245, 174, 45, 0.38);
+
+  --jm-alert-bg: rgba(239, 77, 61, 0.15);
+  --jm-alert-ink: #FF988D;
+  --jm-alert-border: rgba(239, 77, 61, 0.4);
+
+  --jm-wa-bg: #25A86E;
+  --jm-wa-hover: #2DC27F;
+  --jm-wa-ink: #08120C;
+
+  --jm-shadow: 0 22px 54px rgba(0, 0, 0, 0.62);
+  --jm-grain-opacity: 0.02;
+}
+
+[data-theme="b"][data-mode="light"] {
+  color-scheme: light;
+
+  --jm-bg: #F6F8F7;
+  --jm-surface: #FFFFFF;
+  --jm-surface-alt: #EDF2EF;
+  --jm-surface-elevated: #FFFFFF;
+  --jm-header-bg: rgba(246, 248, 247, 0.88);
+  --jm-border: rgba(10, 22, 16, 0.11);
+  --jm-border-strong: rgba(10, 22, 16, 0.34);
+
+  --jm-ink: #0D1410;
+  --jm-ink-muted: #4C5A52;
+  --jm-ink-soft: #6D7D74;
+  --jm-on-accent: #FFFFFF;
+
+  --jm-btn-solid-bg: #0D1410;
+  --jm-btn-solid-hover: #1D2A23;
+  --jm-btn-solid-ink: #FFFFFF;
+
+  --jm-accent: #148454;
+  --jm-accent-hover: #0E6A42;
+  --jm-accent-soft: #E3F3EC;
+  --jm-cta: #148454;
+  --jm-cta-hover: #0E6A42;
+  --jm-cta-soft: #E3F3EC;
+  --jm-cta-ink: #FFFFFF;
+
+  --jm-xray-bg: #07120D;
+  --jm-xray-ring: #2AC780;
+  --jm-xray-outer-ring: #0D1410;
+  --jm-xray-glow: rgba(20, 132, 84, 0.22);
+
+  --jm-plaque-bg: #0D1410;
+  --jm-plaque-border: rgba(255, 255, 255, 0.14);
+  --jm-plaque-ink: #F5F5F7;
+  --jm-plaque-muted: #A2B0A8;
+
+  --jm-free-bg: #E3F3EC;
+  --jm-free-ink: #0F5B3A;
+  --jm-free-border: #9BD4BA;
+
+  --jm-mine-bg: #0D1410;
+  --jm-mine-ink: #FFFFFF;
+  --jm-mine-border: #0D1410;
+
+  --jm-busy-bg: #EDF1EF;
+  --jm-busy-ink: #64736B;
+  --jm-busy-border: rgba(10, 22, 16, 0.1);
+
+  --jm-warn-bg: #FBF0DF;
+  --jm-warn-ink: #8C4E0B;
+  --jm-warn-border: #E5C594;
+
+  --jm-alert-bg: #FCE8E4;
+  --jm-alert-ink: #992C19;
+  --jm-alert-border: #EAB6AC;
+
+  --jm-wa-bg: #148454;
+  --jm-wa-hover: #0E6A42;
+  --jm-wa-ink: #FFFFFF;
+
+  --jm-shadow: 0 18px 44px rgba(10, 22, 16, 0.08);
+  --jm-grain-opacity: 0.012;
+}
+
+[data-theme="c"][data-mode="dark"] {
+  color-scheme: dark;
+
+  --jm-bg: #0D1719;
+  --jm-surface: #132124;
+  --jm-surface-alt: #18292D;
+  --jm-surface-elevated: #1B2E33;
+  --jm-header-bg: rgba(13, 23, 25, 0.86);
+  --jm-border: rgba(244, 240, 232, 0.12);
+  --jm-border-strong: rgba(244, 240, 232, 0.34);
+
+  --jm-ink: #F4F0E8;
+  --jm-ink-muted: #B0C0C2;
+  --jm-ink-soft: #859A9D;
+  --jm-on-accent: #0D1719;
+
+  --jm-btn-solid-bg: #F4F0E8;
+  --jm-btn-solid-hover: #FFFFFF;
+  --jm-btn-solid-ink: #0D1719;
+
+  --jm-accent: #52A8B5;
+  --jm-accent-hover: #66BCC9;
+  --jm-accent-soft: rgba(82, 168, 181, 0.16);
+  --jm-cta: #D98C54;
+  --jm-cta-hover: #E59C66;
+  --jm-cta-soft: rgba(217, 140, 84, 0.16);
+  --jm-cta-ink: #0D1719;
+
+  --jm-xray-bg: #071113;
+  --jm-xray-ring: #D98C54;
+  --jm-xray-outer-ring: rgba(244, 240, 232, 0.58);
+  --jm-xray-glow: rgba(217, 140, 84, 0.24);
+
+  --jm-plaque-bg: #132124;
+  --jm-plaque-border: rgba(244, 240, 232, 0.14);
+  --jm-plaque-ink: #F4F0E8;
+  --jm-plaque-muted: #B0C0C2;
+
+  --jm-free-bg: rgba(74, 198, 166, 0.14);
+  --jm-free-ink: #72DEC2;
+  --jm-free-border: rgba(74, 198, 166, 0.36);
+
+  --jm-mine-bg: #F4F0E8;
+  --jm-mine-ink: #0D1719;
+  --jm-mine-border: #F4F0E8;
+
+  --jm-busy-bg: rgba(244, 240, 232, 0.04);
+  --jm-busy-ink: #8A9FA3;
+  --jm-busy-border: rgba(244, 240, 232, 0.1);
+
+  --jm-warn-bg: rgba(235, 168, 72, 0.15);
+  --jm-warn-ink: #F5C374;
+  --jm-warn-border: rgba(235, 168, 72, 0.38);
+
+  --jm-alert-bg: rgba(232, 102, 86, 0.15);
+  --jm-alert-ink: #FF9C8F;
+  --jm-alert-border: rgba(232, 102, 86, 0.4);
+
+  --jm-wa-bg: #40A88E;
+  --jm-wa-hover: #50BC9F;
+  --jm-wa-ink: #081412;
+
+  --jm-shadow: 0 22px 54px rgba(0, 0, 0, 0.56);
+  --jm-grain-opacity: 0.022;
+}
