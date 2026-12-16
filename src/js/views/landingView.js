@@ -68,7 +68,7 @@ export function renderLandingView(root) {
 
   root.innerHTML = `
     <!-- HERO FULL-SCREEN (Ninguém nasce estátua + Discóbolo Frameless Raio-X) -->
-    <section class="jm-hero">
+    <section class="jm-hero" id="jm-hero">
       <div class="jm-container">
         <div class="jm-hero__grid">
           <div class="jm-hero__copy">
@@ -380,6 +380,7 @@ export function renderLandingView(root) {
       compact: false,
       initialZoneId: state.selectedZoneId || "core",
       idPrefix: "hero",
+      heroScope: root.querySelector("#jm-hero"),
       onZoneChange: (z) => setSelectedZone(z.id),
     });
   }

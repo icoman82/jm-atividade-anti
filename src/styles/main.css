@@ -496,6 +496,8 @@ h3 {
   position: sticky;
   top: 66px;
   z-index: 1;
+  isolation: isolate;
+  overflow: clip;
   min-height: calc(100svh - 66px);
   background-color: var(--jm-bg);
   display: flex;
@@ -518,6 +520,57 @@ h3 {
   grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   gap: clamp(24px, 4vw, 52px);
   align-items: center;
+}
+
+.jm-hero__copy {
+  position: relative;
+  z-index: 1;
+}
+
+/* Lente óptica full-hero (cobre texto da esquerda invertendo cores + Discóbolo à direita) */
+.jm-hero-invert-lens,
+.jm-hero-lens-grid,
+.jm-hero-reticle-layer {
+  position: absolute;
+  left: var(--hero-lens-x, 70%);
+  top: var(--hero-lens-y, 48%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  will-change: left, top;
+}
+
+.jm-hero-invert-lens {
+  z-index: 2;
+  width: calc(var(--hero-lens-r, 110px) * 2);
+  height: calc(var(--hero-lens-r, 110px) * 2);
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  mix-blend-mode: difference;
+}
+
+.jm-hero-lens-grid {
+  z-index: 3;
+  width: calc(var(--hero-lens-r, 110px) * 2);
+  height: calc(var(--hero-lens-r, 110px) * 2);
+  border-radius: 50%;
+  background-image:
+    linear-gradient(to right, var(--jm-xray-ring) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--jm-xray-ring) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.16;
+}
+
+.jm-hero-reticle-layer {
+  z-index: 5;
+  width: calc(var(--hero-lens-r, 110px) * 2.4242);
+  height: calc(var(--hero-lens-r, 110px) * 2.4242);
+}
+
+.jm-hero.is-full-xray .jm-hero-invert-lens,
+.jm-hero.is-full-xray .jm-hero-lens-grid,
+.jm-hero.is-full-xray .jm-hero-reticle-layer {
+  opacity: 0;
 }
 
 .jm-hero__sub {
@@ -572,6 +625,7 @@ h3 {
 
 .jm-disc-stage {
   position: relative;
+  z-index: 4;
   width: 100%;
   max-width: min(440px, calc((100svh - 104px) * 0.5625));
   aspect-ratio: 9 / 16;

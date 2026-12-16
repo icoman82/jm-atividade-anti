@@ -72,8 +72,8 @@ function buildRadialTicksSVG() {
       <circle cx="120" cy="120" r="99" fill="none" stroke="var(--jm-xray-outer-ring)" stroke-width="1.4" />
       <circle cx="120" cy="120" r="96" fill="none" stroke="var(--jm-xray-ring)" stroke-width="0.9" opacity="0.55" />
       ${ticks.join("")}
-      <line x1="112" y1="120" x2="128" y2="120" stroke="#FFFFFF" stroke-width="1.3" opacity="0.9" />
-      <line x1="120" y1="112" x2="120" y2="128" stroke="#FFFFFF" stroke-width="1.3" opacity="0.9" />
+      <line x1="112" y1="120" x2="128" y2="120" stroke="var(--jm-bg)" stroke-width="1.3" opacity="0.9" />
+      <line x1="120" y1="112" x2="120" y2="128" stroke="var(--jm-bg)" stroke-width="1.3" opacity="0.9" />
     </svg>
   `;
 }
@@ -111,6 +111,7 @@ function createWebGLRenderer(canvas, stageEl) {
     uniform vec3 u_xrayBg;
     uniform vec3 u_xrayRing;
     uniform float u_tintMode;
+    uniform float u_transparentLensBg;
 
     vec4 extractForeground(vec4 tex, float isVideo) {
       if (isVideo < 0.5) {
@@ -144,6 +145,15 @@ function createWebGLRenderer(canvas, stageEl) {
       float dist = length(d);
       float edge = 0.0035;
       float lens = 1.0 - smoothstep(u_lensRadius - edge, u_lensRadius + edge, dist);
+      float activeLens = lens * (1.0 - u_fullXray);
+
+      // Quando a lente full-hero invertida cuida do fundo circular contínuo
+      if (u_transparentLensBg > 0.5) {
+        vec3 figCol = mix(mix(sc.rgb, anCol, u_fullXray), anCol, activeLens);
+        float figAlpha = mix(mix(sc.a, an.a, u_fullXray), an.a, activeLens);
+        gl_FragColor = vec4(figCol * figAlpha, figAlpha);
+        return;
+      }
 
       // Grade técnica discreta dentro da lente escura
       vec2 gridUv = fract(v_uv * vec2(22.0, 39.11));
@@ -155,8 +165,8 @@ function createWebGLRenderer(canvas, stageEl) {
       vec3 outsideCol = mix(sc.rgb, anCol, u_fullXray);
       float outsideAlpha = mix(sc.a, an.a, u_fullXray);
 
-      vec3 outPremul = mix(outsideCol * outsideAlpha, insideCol, lens);
-      float outAlpha = mix(outsideAlpha, 1.0, lens);
+      vec3 outPremul = mix(outsideCol * outsideAlpha, insideCol, activeLens);
+      float outAlpha = mix(outsideAlpha, 1.0, activeLens);
 
       gl_FragColor = vec4(outPremul, outAlpha);
     }
@@ -235,6 +245,7 @@ function createWebGLRenderer(canvas, stageEl) {
     xrayBg: gl.getUniformLocation(prog, "u_xrayBg"),
     xrayRing: gl.getUniformLocation(prog, "u_xrayRing"),
     tintMode: gl.getUniformLocation(prog, "u_tintMode"),
+    transparentLensBg: gl.getUniformLocation(prog, "u_transparentLensBg"),
   };
 
   let uploadedPosterSculpt = false;
@@ -259,7 +270,17 @@ function createWebGLRenderer(canvas, stageEl) {
   }
 
   return {
-    draw({ vidSculpt, vidAnat, posterSculpt, posterAnat, pctX, pctY, radiusUv, fullXrayBlend }) {
+    draw({
+      vidSculpt,
+      vidAnat,
+      posterSculpt,
+      posterAnat,
+      pctX,
+      pctY,
+      radiusUv,
+      fullXrayBlend,
+      transparentLensBg = false,
+    }) {
       syncThemeUniforms();
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
@@ -298,6 +319,7 @@ function createWebGLRenderer(canvas, stageEl) {
       gl.uniform3fv(locs.xrayBg, cachedBg);
       gl.uniform3fv(locs.xrayRing, cachedRing);
       gl.uniform1f(locs.tintMode, cachedMode);
+      gl.uniform1f(locs.transparentLensBg, transparentLensBg ? 1.0 : 0.0);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     },
@@ -316,7 +338,17 @@ function createCanvas2DFallback(canvas) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
   return {
-    draw({ vidSculpt, vidAnat, posterSculpt, posterAnat, pctX, pctY, radiusUv, fullXrayBlend }) {
+    draw({
+      vidSculpt,
+      vidAnat,
+      posterSculpt,
+      posterAnat,
+      pctX,
+      pctY,
+      radiusUv,
+      fullXrayBlend,
+      transparentLensBg = false,
+    }) {
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
@@ -342,8 +374,12 @@ function createCanvas2DFallback(canvas) {
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.clip();
-        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--jm-xray-bg").trim() || "#0B0D0C";
-        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+        if (!transparentLensBg) {
+          ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--jm-xray-bg").trim() || "#0B0D0C";
+          ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+        } else {
+          ctx.clearRect(cx - r, cy - r, r * 2, r * 2);
+        }
       }
       drawSrc(vidAnat, posterAnat);
       ctx.restore();
@@ -358,6 +394,7 @@ export function mountDiscobolus(container, options = {}) {
     initialZoneId = "core",
     onZoneChange = null,
     idPrefix = "hero",
+    heroScope = null,
   } = options;
 
   let activeZoneId = initialZoneId;
@@ -371,6 +408,7 @@ export function mountDiscobolus(container, options = {}) {
   const sculptureVideoSrc = resolveVideoUrl(SITE_DATA.assets.sculptureVideo || "");
   const anatomyVideoSrc = resolveVideoUrl(SITE_DATA.assets.anatomyVideo || "");
   const useWebGLVideo = Boolean(!compact && sculptureVideoSrc && anatomyVideoSrc);
+  const useHeroLens = Boolean(!compact && heroScope);
 
   const zones = SITE_DATA.anatomyZones;
   const activeZone = () => zones.find((z) => z.id === activeZoneId) || zones[1] || zones[0];
@@ -397,9 +435,11 @@ export function mountDiscobolus(container, options = {}) {
           ${bodyMarkup}
         </div>
 
-        <div class="jm-disc-lens-wrap" aria-hidden="true">
-          ${radialSVG}
-        </div>
+        ${
+          useHeroLens
+            ? ""
+            : `<div class="jm-disc-lens-wrap" aria-hidden="true">${radialSVG}</div>`
+        }
 
         <div class="jm-disc-ground" aria-hidden="true"></div>
 
@@ -473,6 +513,31 @@ export function mountDiscobolus(container, options = {}) {
   const canvas = useWebGLVideo ? container.querySelector(`#${idPrefix}-canvas`) : null;
   const vidSculpt = useWebGLVideo ? container.querySelector(`#${idPrefix}-vid-sculpture`) : null;
   const vidAnat = useWebGLVideo ? container.querySelector(`#${idPrefix}-vid-anatomy`) : null;
+
+  let heroInvertLens = null;
+  let heroLensGrid = null;
+  let heroReticleLayer = null;
+
+  if (useHeroLens) {
+    heroScope
+      .querySelectorAll(".jm-hero-invert-lens, .jm-hero-lens-grid, .jm-hero-reticle-layer")
+      .forEach((el) => el.remove());
+
+    heroInvertLens = document.createElement("div");
+    heroInvertLens.className = "jm-hero-invert-lens";
+    heroInvertLens.setAttribute("aria-hidden", "true");
+
+    heroLensGrid = document.createElement("div");
+    heroLensGrid.className = "jm-hero-lens-grid";
+    heroLensGrid.setAttribute("aria-hidden", "true");
+
+    heroReticleLayer = document.createElement("div");
+    heroReticleLayer.className = "jm-hero-reticle-layer";
+    heroReticleLayer.setAttribute("aria-hidden", "true");
+    heroReticleLayer.innerHTML = radialSVG;
+
+    heroScope.append(heroInvertLens, heroLensGrid, heroReticleLayer);
+  }
 
   let posterSculpt = null;
   let posterAnat = null;
@@ -587,17 +652,34 @@ export function mountDiscobolus(container, options = {}) {
     }
   }
 
-  function applyCoords() {
-    stage.style.setProperty("--xray-x", `${currentX.toFixed(2)}%`);
-    stage.style.setProperty("--xray-y", `${currentY.toFixed(2)}%`);
+  function getLensRadiusPx() {
+    const sw = stage.clientWidth || 420;
+    const rw = rulerEl ? rulerEl.getBoundingClientRect().width : 0;
+    return rw > 10 ? rw : compact ? 52 : Math.max(84, Math.min(126, sw * 0.25));
   }
 
   function getLensRadiusUv() {
     const sw = stage.clientWidth || 420;
-    const rw = rulerEl ? rulerEl.getBoundingClientRect().width : 0;
-    const pxR = rw > 10 ? rw : compact ? 52 : Math.max(84, Math.min(126, sw * 0.25));
-    return pxR / sw;
+    return getLensRadiusPx() / sw;
   }
+
+  function applyCoords() {
+    stage.style.setProperty("--xray-x", `${currentX.toFixed(2)}%`);
+    stage.style.setProperty("--xray-y", `${currentY.toFixed(2)}%`);
+    if (useHeroLens) {
+      const heroRect = heroScope.getBoundingClientRect();
+      const stageRect = stage.getBoundingClientRect();
+      if (heroRect.width && stageRect.width && stageRect.height) {
+        const heroPxX = stageRect.left - heroRect.left + (currentX / 100) * stageRect.width;
+        const heroPxY = stageRect.top - heroRect.top + (currentY / 100) * stageRect.height;
+        const pxR = getLensRadiusPx();
+        heroScope.style.setProperty("--hero-lens-x", `${heroPxX.toFixed(2)}px`);
+        heroScope.style.setProperty("--hero-lens-y", `${heroPxY.toFixed(2)}px`);
+        heroScope.style.setProperty("--hero-lens-r", `${pxR.toFixed(2)}px`);
+      }
+    }
+  }
+  applyCoords();
 
   function tick() {
     if (!document.body.contains(stage)) {
@@ -634,6 +716,7 @@ export function mountDiscobolus(container, options = {}) {
         pctY: currentY,
         radiusUv: getLensRadiusUv(),
         fullXrayBlend,
+        transparentLensBg: useHeroLens,
       });
     }
 
@@ -653,16 +736,57 @@ export function mountDiscobolus(container, options = {}) {
     detectNearestZone(pctX, pctY);
   }
 
-  stage.addEventListener("pointerenter", () => {
-    userInteracting = true;
-  });
-  stage.addEventListener("pointermove", (e) => {
-    userInteracting = true;
-    movePointerToEvent(e);
-  });
-  stage.addEventListener("pointerleave", () => {
-    userInteracting = false;
-  });
+  function movePointerToHeroEvent(e) {
+    const heroRect = heroScope.getBoundingClientRect();
+    const stageRect = stage.getBoundingClientRect();
+    if (!heroRect.width || !stageRect.width || !stageRect.height) return;
+    const cx = Math.max(heroRect.left, Math.min(heroRect.right, e.clientX));
+    const cy = Math.max(heroRect.top, Math.min(heroRect.bottom, e.clientY));
+    const pctX = ((cx - stageRect.left) / stageRect.width) * 100;
+    const pctY = ((cy - stageRect.top) / stageRect.height) * 100;
+    targetX = pctX;
+    targetY = pctY;
+    detectNearestZone(pctX, pctY);
+  }
+
+  let onHeroEnter = null;
+  let onHeroMove = null;
+  let onHeroLeave = null;
+
+  if (useHeroLens) {
+    onHeroEnter = (e) => {
+      if (e.pointerType === "touch") return;
+      userInteracting = true;
+    };
+    onHeroMove = (e) => {
+      if (e.pointerType === "touch") return;
+      if (e.target && e.target.closest(".jm-xray-card")) {
+        userInteracting = false;
+        return;
+      }
+      userInteracting = true;
+      movePointerToHeroEvent(e);
+    };
+    onHeroLeave = (e) => {
+      if (e.pointerType === "touch") return;
+      userInteracting = false;
+    };
+    heroScope.addEventListener("pointerenter", onHeroEnter);
+    heroScope.addEventListener("pointermove", onHeroMove);
+    heroScope.addEventListener("pointerleave", onHeroLeave);
+  } else {
+    stage.addEventListener("pointerenter", () => {
+      userInteracting = true;
+    });
+    stage.addEventListener("pointermove", (e) => {
+      userInteracting = true;
+      movePointerToEvent(e);
+    });
+    stage.addEventListener("pointerleave", () => {
+      userInteracting = false;
+    });
+  }
+
   stage.addEventListener(
     "touchstart",
     (e) => {
@@ -719,6 +843,7 @@ export function mountDiscobolus(container, options = {}) {
     btnTotal.addEventListener("click", () => {
       fullXray = !fullXray;
       stage.classList.toggle("is-full-xray", fullXray);
+      if (useHeroLens) heroScope.classList.toggle("is-full-xray", fullXray);
       btnTotal.classList.toggle("is-active", fullXray);
       btnTotal.setAttribute("aria-pressed", fullXray ? "true" : "false");
       btnTotal.textContent = fullXray ? "Voltar Lupa" : "Raio-X Total";
@@ -731,6 +856,15 @@ export function mountDiscobolus(container, options = {}) {
       if (vidSculpt) vidSculpt.pause();
       if (vidAnat) vidAnat.pause();
       if (renderer) renderer.dispose();
+      if (useHeroLens) {
+        if (onHeroEnter) heroScope.removeEventListener("pointerenter", onHeroEnter);
+        if (onHeroMove) heroScope.removeEventListener("pointermove", onHeroMove);
+        if (onHeroLeave) heroScope.removeEventListener("pointerleave", onHeroLeave);
+        heroScope.classList.remove("is-full-xray");
+        if (heroInvertLens) heroInvertLens.remove();
+        if (heroLensGrid) heroLensGrid.remove();
+        if (heroReticleLayer) heroReticleLayer.remove();
+      }
     },
   };
 }
